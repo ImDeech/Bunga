@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bunga Buat Bepbi Aku 🌸</title>
+  <meta name="description" content="Sebuah taman bunga digital yang ku buat khusus untukmu, dengan sepenuh hati." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Petals Rain -->
+  <div id="petals-container"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">untuk Nathaniela Eugenia, yang selalu di hatiku</p>
+      <h1 class="hero-title">Taman Bunga<br /><em>Kita</em></h1>
+      <p class="hero-desc">Setiap bunga yang mekar di sini adalah rasa sayangku yang tak pernah layu untukmu 🌸</p>
+      <button class="btn-primary" id="enterBtn" onclick="scrollToGarden()">
+        <span>Masuk ke Taman</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </button>
+    </div>
+    <div class="hero-flowers">
+      <div class="big-flower" id="heroFlower"></div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- Garden Section -->
+  <section class="garden" id="garden">
+    <div class="section-header">
+      <p class="section-tag">🌿 Taman Bunga</p>
+      <h2 class="section-title">Untuk Bebi Aku Tersayang</h2>
+      <p class="section-desc">Klik setiap bunga untuk melihat pesan tersembunyi</p>
+    </div>
+    <div class="flowers-grid" id="flowersGrid"></div>
+  </section>
+
+  <!-- Love Letter Section -->
+  <section class="love-letter" id="loveLetter">
+    <div class="letter-envelope" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body">
+        <span>💌</span>
+        <p>Klik untuk membuka suratku</p>
+      </div>
+    </div>
+    <div class="letter-content" id="letterContent">
+      <div class="letter-paper">
+        <div class="letter-header">
+          <p class="letter-date" id="letterDate"></p>
+          <div class="letter-decoration">💕</div>
+        </div>
+        <p class="letter-greeting">Untuk kamu yang aku sayang,</p>
+        <div class="letter-body">
+          <p>Hari ini dan setiap hari, aku ingin kamu tahu bahwa kamu adalah bagian terpenting dari hidupku. Senyummu
+            adalah alasanku untuk selalu tersenyum, dan kehadiranmu adalah rumah yang paling nyaman untukku.</p>
+          <br />
+          <p>Seperti bunga yang mekar setiap pagi, begitulah perasaanku untukmu, selalu indah, dan tidak
+            pernah berhenti tumbuh.</p>
+          <br />
+          <p>Terima kasih sudah ada, terima kasih sudah memilihku, dan terima kasih atas setiap momen yang kita jalani
+            bersama. Aku mencintaimu lebih dari kata-kata bisa mengungkapkan. Mas sayang adek banyak-banyak! 💖</p>
+          <br />
+          <p>Dengan segenap hati,</p>
+        </div>
+        <p class="letter-signature">Yang selalu menyayangimu ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countdown Section -->
+  <section class="countdown-section" id="countdownSection">
+    <div class="section-header light">
+      <p class="section-tag">✨ Perjalanan Kita</p>
+      <h2 class="section-title">Sudah Berapa Lama Kita Bersama</h2>
+      <p class="section-desc">Setiap detik bersamamu adalah kenangan yang berharga</p>
+    </div>
+    <div class="countdown-display">
+      <div class="time-box">
+        <div class="time-number" id="days">000</div>
+        <div class="time-label">Hari</div>
+      </div>
+      <div class="time-separator">:</div>
+      <div class="time-box">
+        <div class="time-number" id="hours">00</div>
+        <div class="time-label">Jam</div>
+      </div>
+      <div class="time-separator">:</div>
+      <div class="time-box">
+        <div class="time-number" id="minutes">00</div>
+        <div class="time-label">Menit</div>
+      </div>
+      <div class="time-separator">:</div>
+      <div class="time-box">
+        <div class="time-number" id="seconds">00</div>
+        <div class="time-label">Detik</div>
+      </div>
+    </div>
+    <p class="countdown-note">Sejak hari pertama kita bersama, hehe 🥰</p>
+  </section>
+
+  <!-- Memories / Gallery Section -->
+  <section class="memories" id="memories">
+    <div class="section-header">
+      <p class="section-tag">📸 Kenangan Kita</p>
+      <h2 class="section-title">Momen yang Ku Ingat</h2>
+      <p class="section-desc">Setiap momen bersamamu adalah favoritku</p>
+    </div>
+    <div class="memory-cards" id="memoryCards"></div>
+  </section>
+
+  <!-- Closing Section -->
+  <section class="closing" id="closing">
+    <div class="closing-flower"></div>
+    <div class="closing-content">
+      <p class="closing-tag">🌹</p>
+      <h2 class="closing-title">I Love You So Much Bepbiii!💖</h2>
+      <p class="closing-subtitle">Sampai bunga-bunga ini tak lagi mekar, dan bahkan setelahnya</p>
+      <div class="heart-container" id="heartContainer">
+        <div class="big-heart" id="heartBeat">❤️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flower Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-card" id="modalCard" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-flower" id="modalFlower"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-message" id="modalMessage"></p>
+      <div class="modal-decoration">🌿 ✨ 🌿</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

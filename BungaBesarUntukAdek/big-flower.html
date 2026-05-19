@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buket Bunga Untuk Adek Sayangku 🌹</title>
+  <meta name="description" content="Sebuah buket bunga cantik, untukmu sayang." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;1,600&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── Reset ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: radial-gradient(ellipse at 50% 60%, #fff0f5 0%, #fce4ec 45%, #f8bbd0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Dancing Script', cursive;
+      position: relative;
+    }
+
+    /* ── Falling petals (CSS only) ── */
+    .petals-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .p {
+      position: absolute;
+      top: -40px;
+      border-radius: 150% 0 150% 0;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.9);
+      }
+
+      8% {
+        opacity: 0.8;
+      }
+
+      92% {
+        opacity: 0.5;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(105vh) rotate(600deg) scale(1.1);
+      }
+    }
+
+    /* ── Scene wrapper ── */
+    .scene {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      width: 100%;
+      height: 100vh;
+      padding: 1rem;
+    }
+
+    /* ══════════════════════════════════════════
+       BUKET CSS ART
+    ══════════════════════════════════════════ */
+    .bouquet {
+      position: relative;
+      width: min(72vw, 72vh, 520px);
+      height: min(82vw, 82vh, 600px);
+      animation: bouquetFloat 5s ease-in-out infinite,
+        bouquetBloom 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      transform-origin: 50% 90%;
+      filter: drop-shadow(0 20px 50px rgba(200, 50, 100, 0.25));
+    }
+
+    @keyframes bouquetBloom {
+      0% {
+        transform: scale(0.05);
+        opacity: 0;
+      }
+
+      60% {
+        transform: scale(1.07);
+        opacity: 1;
+      }
+
+      80% {
+        transform: scale(0.96);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes bouquetFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      35% {
+        transform: translateY(-14px) rotate(1.5deg);
+      }
+
+      70% {
+        transform: translateY(-6px) rotate(-1deg);
+      }
+    }
+
+    /* ── Wrapper paper (cone) ── */
+    .wrapper-paper {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46%;
+      height: 38%;
+      background: linear-gradient(160deg, #fafafa 0%, #f0e6d3 40%, #e8d5be 80%, #d4b896 100%);
+      clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+      border-radius: 0 0 6px 6px;
+      box-shadow: inset -6px 0 18px rgba(180, 130, 80, 0.15);
+      z-index: 5;
+    }
+
+    .wrapper-paper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, transparent 50%);
+      clip-path: polygon(12% 0%, 55% 0%, 42% 100%, 0% 100%);
+    }
+
+    /* ── Ribbon ── */
+    .ribbon {
+      position: absolute;
+      bottom: 34%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44%;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .ribbon-band {
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(90deg, #e91e8c 0%, #f06292 40%, #e91e8c 100%);
+      border-radius: 2px;
+      box-shadow: 0 2px 8px rgba(233, 30, 140, 0.4);
+    }
+
+    /* Bow left */
+    .bow {
+      position: relative;
+      width: 100%;
+      height: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bow-left,
+    .bow-right {
+      position: absolute;
+      width: 36%;
+      height: 28px;
+      background: linear-gradient(135deg, #f06292 0%, #e91e8c 60%, #c2185b 100%);
+      border-radius: 50% 0 50% 0;
+      box-shadow: 0 2px 10px rgba(233, 30, 140, 0.4);
+    }
+
+    .bow-left {
+      left: 0;
+      transform-origin: right center;
+      transform: rotate(-30deg);
+    }
+
+    .bow-right {
+      right: 0;
+      transform-origin: left center;
+      transform: rotate(30deg);
+      border-radius: 0 50% 0 50%;
+    }
+
+    .bow-center {
+      position: relative;
+      z-index: 1;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f8bbd0, #e91e8c);
+      box-shadow: 0 1px 6px rgba(233, 30, 140, 0.6);
+    }
+
+    /* ── Stems ── */
+    .stems {
+      position: absolute;
+      bottom: 34%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 22%;
+      z-index: 4;
+    }
+
+    .stem {
+      position: absolute;
+      bottom: 0;
+      width: 5px;
+      border-radius: 3px;
+      background: linear-gradient(to right, #1a4a1e, #4caf50, #2e7d32);
+    }
+
+    .stem:nth-child(1) {
+      height: 90%;
+      left: 22%;
+      transform: rotate(-8deg);
+      transform-origin: bottom center;
+    }
+
+    .stem:nth-child(2) {
+      height: 100%;
+      left: 36%;
+      transform: rotate(-2deg);
+    }
+
+    .stem:nth-child(3) {
+      height: 95%;
+      left: 50%;
+      transform: rotate(2deg);
+    }
+
+    .stem:nth-child(4) {
+      height: 85%;
+      left: 63%;
+      transform: rotate(7deg);
+      transform-origin: bottom center;
+    }
+
+    .stem:nth-child(5) {
+      height: 75%;
+      left: 12%;
+      transform: rotate(-13deg);
+      transform-origin: bottom center;
+    }
+
+    .stem:nth-child(6) {
+      height: 75%;
+      left: 73%;
+      transform: rotate(14deg);
+      transform-origin: bottom center;
+    }
+
+    /* ── Flower cluster ── */
+    .flowers {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 66%;
+      z-index: 3;
+    }
+
+    /* ─── Generic flower base ─── */
+    .flower {
+      position: absolute;
+      transform-origin: center bottom;
+    }
+
+    /* ─── ROSE (built from layered petals) ─── */
+    .rose {
+      width: 0;
+      height: 0;
+    }
+
+    .rose-head {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Outer petals ring */
+    .rose-p {
+      position: absolute;
+      border-radius: 50% 50% 45% 45%;
+      transform-origin: bottom center;
+    }
+
+    /* ─── TULIP ─── */
+    .tulip-head {
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+
+    .tulip-petal {
+      position: absolute;
+      border-radius: 50% 50% 40% 40%;
+      bottom: 0;
+      transform-origin: bottom center;
+    }
+
+    /* ── Leaves ── */
+    .leaf-piece {
+      position: absolute;
+      border-radius: 0 100% 0 100%;
+      transform-origin: bottom left;
+    }
+
+    /* ── Baby's breath (tiny white dots) ── */
+    .babys-breath {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 1px 4px rgba(200, 200, 200, 0.6);
+    }
+
+    /* ── Message ── */
+    .message {
+      position: fixed;
+      bottom: 1.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      text-align: center;
+      animation: msgIn 1s 1.4s ease both;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    .message p {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 4.5vw, 2.2rem);
+      font-weight: 700;
+      color: #b5003e;
+      text-shadow: 0 2px 20px rgba(200, 0, 80, 0.3);
+      animation: msgPulse 3.5s 2s ease-in-out infinite;
+    }
+
+    @keyframes msgPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.65;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Falling petals background -->
+  <div class="petals-bg" id="petalsBg"></div>
+
+  <div class="scene">
+    <div class="bouquet" id="bouquet">
+      <!-- Flower cluster -->
+      <div class="flowers" id="flowers"></div>
+      <!-- Stems -->
+      <div class="stems">
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+      </div>
+      <!-- Wrapper paper -->
+      <div class="wrapper-paper"></div>
+      <!-- Ribbon -->
+      <div class="ribbon">
+        <div class="bow">
+          <div class="bow-left"></div>
+          <div class="bow-center"></div>
+          <div class="bow-right"></div>
+        </div>
+        <div class="ribbon-band"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="message">
+    <p>Untuk Sayangku Tercinta 🌹</p>
+  </div>
+
+  <script>
+    // ── Helpers ──────────────────────────────────────────────
+    function px(n) { return n + 'px'; }
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function el(tag, styles, parent) {
+      const e = document.createElement(tag);
+      Object.assign(e.style, styles);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+
+    // ── Draw a rose ──────────────────────────────────────────
+    function drawRose(parent, cx, cy, size, hue) {
+      const wrap = el('div', {
+        position: 'absolute',
+        left: px(cx), top: px(cy),
+        width: '0', height: '0',
+        zIndex: Math.round(cy),
+      }, parent);
+
+      const petalCount = 10;
+      const colors = [
+        `hsl(${hue},80%,28%)`,
+        `hsl(${hue},78%,35%)`,
+        `hsl(${hue},75%,44%)`,
+        `hsl(${hue},72%,52%)`,
+        `hsl(${hue},70%,62%)`,
+        `hsl(${hue},68%,72%)`,
+      ];
+
+      // Outer petals (6)
+      for (let i = 0; i < 6; i++) {
+        const angle = i * (360 / 6);
+        const pw = size * 0.58, ph = size * 0.72;
+        const p = el('div', {
+          position: 'absolute',
+          width: px(pw), height: px(ph),
+          background: `linear-gradient(160deg, ${colors[1]}, ${colors[2]})`,
+          borderRadius: '50% 50% 40% 40%',
+          left: px(-pw / 2), top: px(-ph * 0.65),
+          transformOrigin: 'bottom center',
+          transform: `rotate(${angle}deg)`,
+          boxShadow: `inset -3px -4px 10px rgba(0,0,0,0.18)`,
+          opacity: '0.9',
+        }, wrap);
+      }
+      // Mid petals (5, rotated 36°)
+      for (let i = 0; i < 5; i++) {
+        const angle = 36 + i * (360 / 5);
+        const pw = size * 0.46, ph = size * 0.56;
+        el('div', {
+          position: 'absolute',
+          width: px(pw), height: px(ph),
+          background: `linear-gradient(150deg, ${colors[2]}, ${colors[3]})`,
+          borderRadius: '50% 50% 42% 42%',
+          left: px(-pw / 2), top: px(-ph * 0.58),
+          transformOrigin: 'bottom center',
+          transform: `rotate(${angle}deg)`,
+          boxShadow: `inset -2px -3px 8px rgba(0,0,0,0.12)`,
+        }, wrap);
+      }
+      // Inner petals (4)
+      for (let i = 0; i < 4; i++) {
+        const angle = i * 90;
+        const pw = size * 0.32, ph = size * 0.40;
+        el('div', {
+          position: 'absolute',
+          width: px(pw), height: px(ph),
+          background: `linear-gradient(140deg, ${colors[3]}, ${colors[4]})`,
+          borderRadius: '50% 50% 40% 40%',
+          left: px(-pw / 2), top: px(-ph * 0.52),
+          transformOrigin: 'bottom center',
+          transform: `rotate(${angle}deg)`,
+        }, wrap);
+      }
+      // Center bud
+      el('div', {
+        position: 'absolute',
+        width: px(size * 0.22), height: px(size * 0.22),
+        background: `radial-gradient(circle at 38% 38%, ${colors[5]}, ${colors[3]})`,
+        borderRadius: '50%',
+        left: px(-size * 0.11), top: px(-size * 0.11),
+        boxShadow: `0 2px 8px rgba(0,0,0,0.25)`,
+      }, wrap);
+    }
+
+    // ── Draw a tulip ─────────────────────────────────────────
+    function drawTulip(parent, cx, cy, size, hue, sat, lit) {
+      const wrap = el('div', {
+        position: 'absolute',
+        left: px(cx), top: px(cy),
+        width: '0', height: '0',
+        zIndex: Math.round(cy),
+      }, parent);
+
+      const pw = size * 0.48, ph = size * 0.75;
+      const baseColor = `hsl(${hue},${sat}%,${lit}%)`;
+      const darkColor = `hsl(${hue},${sat}%,${lit - 18}%)`;
+      const lightColor = `hsl(${hue},${sat - 10}%,${lit + 16}%)`;
+
+      const angles = [-30, -10, 10, 30, 50];
+      angles.forEach((a, i) => {
+        const c = i === 2 ? darkColor : i === 0 || i === 4 ? lightColor : baseColor;
+        el('div', {
+          position: 'absolute',
+          width: px(pw), height: px(ph),
+          background: `linear-gradient(170deg, ${lightColor} 0%, ${c} 55%, ${darkColor} 100%)`,
+          borderRadius: '50% 50% 35% 35%',
+          left: px(-pw / 2 + (i - 2) * pw * 0.38),
+          top: px(-ph * 0.9),
+          transformOrigin: 'bottom center',
+          transform: `rotate(${a}deg)`,
+          opacity: (0.82 + i * 0.03).toFixed(2),
+          boxShadow: `inset -2px -4px 12px rgba(0,0,0,0.14)`,
+          zIndex: i === 2 ? 2 : 1,
+        }, wrap);
+      });
+    }
+
+    // ── Draw leaf ────────────────────────────────────────────
+    function drawLeaf(parent, cx, cy, w, h, rot, flip) {
+      el('div', {
+        position: 'absolute',
+        left: px(cx), top: px(cy),
+        width: px(w), height: px(h),
+        background: `linear-gradient(135deg, #81c784, #388e3c)`,
+        borderRadius: flip ? '0 100% 0 100%' : '100% 0 100% 0',
+        transform: `rotate(${rot}deg)`,
+        transformOrigin: 'bottom center',
+        opacity: '0.88',
+        zIndex: 1,
+      }, parent);
+    }
+
+    // ── Draw baby's breath dot ───────────────────────────────
+    function drawDot(parent, cx, cy, r) {
+      el('div', {
+        position: 'absolute',
+        left: px(cx - r), top: px(cy - r),
+        width: px(r * 2), height: px(r * 2),
+        borderRadius: '50%',
+        background: 'white',
+        boxShadow: `0 1px 5px rgba(200,180,200,0.7)`,
+        zIndex: 5,
+      }, parent);
+    }
+
+    // ── Build the full bouquet ────────────────────────────────
+    function buildBouquet() {
+      const b = document.getElementById('bouquet');
+      const bw = b.offsetWidth, bh = b.offsetHeight;
+      const flArea = b.querySelector('#flowers');
+      flArea.style.width = bw + 'px';
+      flArea.style.height = (bh * 0.66) + 'px';
+      const fw = flArea.offsetWidth, fh = flArea.offsetHeight;
+
+      const rs = Math.min(bw, bh) * 0.22; // rose size
+      const ts = Math.min(bw, bh) * 0.18; // tulip size
+
+      // ── Roses (positioned in bouquet dome shape) ──
+      // Main big red rose - center bottom of cluster
+      drawRose(flArea, fw * 0.50, fh * 0.60, rs * 1.12, 345);
+      // Pink rose left
+      drawRose(flArea, fw * 0.28, fh * 0.54, rs * 0.95, 320);
+      // Pink rose right
+      drawRose(flArea, fw * 0.72, fh * 0.54, rs * 0.95, 330);
+      // Deep red top center
+      drawRose(flArea, fw * 0.50, fh * 0.28, rs * 0.88, 355);
+      // Small pink top left
+      drawRose(flArea, fw * 0.20, fh * 0.30, rs * 0.72, 310);
+      // Small pink top right
+      drawRose(flArea, fw * 0.80, fh * 0.30, rs * 0.72, 325);
+
+      // ── Tulips ──
+      drawTulip(flArea, fw * 0.15, fh * 0.58, ts, 350, 72, 62); // left warm pink
+      drawTulip(flArea, fw * 0.85, fh * 0.58, ts, 0, 65, 55);  // right red-orange
+      drawTulip(flArea, fw * 0.38, fh * 0.14, ts * 0.85, 280, 55, 65); // top purple-pink
+      drawTulip(flArea, fw * 0.63, fh * 0.14, ts * 0.85, 330, 68, 70); // top pink
+
+      // ── Leaves ──
+      drawLeaf(flArea, fw * 0.12, fh * 0.45, bw * 0.10, bh * 0.14, -35, false);
+      drawLeaf(flArea, fw * 0.78, fh * 0.45, bw * 0.10, bh * 0.14, 35, true);
+      drawLeaf(flArea, fw * 0.30, fh * 0.25, bw * 0.08, bh * 0.12, -20, false);
+      drawLeaf(flArea, fw * 0.62, fh * 0.25, bw * 0.08, bh * 0.12, 20, true);
+      drawLeaf(flArea, fw * 0.04, fh * 0.35, bw * 0.07, bh * 0.11, -50, false);
+      drawLeaf(flArea, fw * 0.89, fh * 0.35, bw * 0.07, bh * 0.11, 50, true);
+
+      // ── Baby's breath ──
+      const dots = [
+        [0.22, 0.68], [0.34, 0.45], [0.46, 0.75], [0.55, 0.72], [0.68, 0.65], [0.78, 0.70],
+        [0.14, 0.22], [0.42, 0.08], [0.60, 0.10], [0.86, 0.20], [0.08, 0.50], [0.92, 0.48],
+        [0.25, 0.38], [0.75, 0.38], [0.50, 0.42], [0.32, 0.78], [0.70, 0.78],
+      ];
+      dots.forEach(([px, py]) => {
+        const r = rnd(2.5, 5.5);
+        drawDot(flArea, fw * px, fh * py, r);
+        // cluster extra tiny dots
+        for (let i = 0; i < 2; i++) {
+          drawDot(flArea, fw * px + rnd(-14, 14), fh * py + rnd(-10, 10), rnd(1.5, 3));
+        }
+      });
+    }
+
+    // ── Falling petals ────────────────────────────────────────
+    function spawnPetals() {
+      const c = document.getElementById('petalsBg');
+      const cols = ['#ffc1d6', '#ff9ab7', '#ffb7c5', '#f8bbd0', '#e1bee7', '#ffe0e9', '#ffd6e7'];
+      const n = window.innerWidth < 500 ? 16 : 30;
+      for (let i = 0; i < n; i++) {
+        const p = document.createElement('div');
+        p.className = 'p';
+        const sz = rnd(8, 20);
+        Object.assign(p.style, {
+          left: rnd(0, 100) + '%',
+          width: sz + 'px', height: (sz * 0.6) + 'px',
+          background: cols[Math.floor(Math.random() * cols.length)],
+          animationDelay: rnd(0, 14) + 's',
+          animationDuration: rnd(10, 20) + 's',
+          opacity: '0',
+        });
+        c.appendChild(p);
+      }
+    }
+
+    // ── Bouquet tap / click burst ─────────────────────────────
+    function initClick() {
+      const b = document.getElementById('bouquet');
+      const emojis = ['🌹', '🌸', '🌷', '💕', '✨', '🌺', '💖'];
+      b.addEventListener('click', e => {
+        for (let i = 0; i < 10; i++) {
+          const sp = document.createElement('div');
+          sp.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          const sz = rnd(1.1, 2.0).toFixed(2);
+          const dx = (Math.random() - 0.5) * 300;
+          const dy = -(80 + Math.random() * 200);
+          const rot = (Math.random() - 0.5) * 540;
+          Object.assign(sp.style, {
+            position: 'fixed',
+            left: e.clientX + 'px', top: e.clientY + 'px',
+            fontSize: sz + 'rem',
+            pointerEvents: 'none',
+            zIndex: '100',
+            transition: `all ${0.8 + Math.random() * 0.5}s ease`,
+            transform: 'translate(0,0) rotate(0deg) scale(1)',
+            opacity: '1',
+          });
+          document.body.appendChild(sp);
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            Object.assign(sp.style, {
+              transform: `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(0.2)`,
+              opacity: '0',
+            });
+          }));
+          setTimeout(() => sp.remove(), 1400);
+        }
+      });
+    }
+
+    // ── Init ─────────────────────────────────────────────────
+    window.addEventListener('DOMContentLoaded', () => {
+      spawnPetals();
+      buildBouquet();
+      initClick();
+      // Rebuild if resized
+      window.addEventListener('resize', () => {
+        document.getElementById('flowers').innerHTML = '';
+        buildBouquet();
+      });
+    });
+  </script>
+</body>
+
+</html>
